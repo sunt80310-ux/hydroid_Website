@@ -52,10 +52,11 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: validationError });
     }
 
-    const serviceAccountEmail = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
+    const cleanEnv = (v) => String(v || '').trim().replace(/^["']|["']$/g, '');
+    const serviceAccountEmail = cleanEnv(process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL);
     const rawPrivateKey = process.env.GOOGLE_PRIVATE_KEY;
-    const spreadsheetId = process.env.GOOGLE_SPREADSHEET_ID;
-    const sheetName = process.env.GOOGLE_SHEET_TAB_NAME || 'Inquiries';
+    const spreadsheetId = cleanEnv(process.env.GOOGLE_SPREADSHEET_ID);
+    const sheetName = cleanEnv(process.env.GOOGLE_SHEET_TAB_NAME) || 'Inquiries';
 
     if (!serviceAccountEmail || !rawPrivateKey || !spreadsheetId) {
       console.error('Missing Google Sheets credentials in environment variables.');
