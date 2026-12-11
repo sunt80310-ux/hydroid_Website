@@ -62,7 +62,7 @@ export default async function handler(req, res) {
       return res.status(503).json({ error: 'The form is temporarily unavailable. Missing configuration.' });
     }
 
-    const privateKey = rawPrivateKey.replace(/\\n/g, '\n');
+    const privateKey = rawPrivateKey.trim().replace(/^["']|["']$/g, '').replace(/\\n/g, '\n');
     const auth = new google.auth.JWT({
       email: serviceAccountEmail,
       key: privateKey,
